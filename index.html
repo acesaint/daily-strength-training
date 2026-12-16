@@ -3,19 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>训练打卡 · 囚徒健身加速进阶版</title>
+<title>训练打卡 · 加速进阶版</title>
 <style>
 :root{
  --bg:#f5f6f8; --card:#fff; --fg:#1f2430; --muted:#697386; --line:#e6e9ef;
  --accent:#4f5bd5; --accent-soft:#eef0ff; --ok:#0f9d76; --ok-soft:#e7f7f1;
- --warn:#c2791b; --warn-soft:#fdf3e4; --skip:#8b93a1; --skip-soft:#eef0f3;
+ --warn:#c2791b; --warn-soft:#fdf3e4; --danger:#c0392b; --danger-soft:#fdeceb;
+ --skip:#8b93a1; --skip-soft:#eef0f3;
  --shadow:0 1px 3px rgba(20,28,45,.06),0 6px 20px rgba(20,28,45,.04);
  --radius:14px;
 }
 :root[data-theme="dark"]{
  --bg:#14171d; --card:#1d212a; --fg:#eef1f6; --muted:#99a3b3; --line:#2e3440;
  --accent:#8b95ff; --accent-soft:#282d4a; --ok:#4fd6ad; --ok-soft:#1d3a33;
- --warn:#e0a558; --warn-soft:#3b3020; --skip:#727d8d; --skip-soft:#262c36;
+ --warn:#e0a558; --warn-soft:#3b3020; --danger:#ff8a7a; --danger-soft:#3d2422;
+ --skip:#727d8d; --skip-soft:#262c36;
  --shadow:0 1px 3px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.2);
 }
 *{box-sizing:border-box}
@@ -36,6 +38,8 @@ h1{font-size:21px;font-weight:650;margin:0 0 4px;letter-spacing:-.2px}
 .saved{font-size:12px;color:var(--muted);margin-top:8px;min-height:17px}
 .notice{background:var(--accent-soft);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;font-size:12px;margin-bottom:14px;color:var(--muted)}
 .notice b{color:var(--accent)}
+.sync{background:var(--ok-soft);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:12px;margin-bottom:14px;color:var(--muted)}
+.sync b{color:var(--ok)}
 .month{margin-bottom:18px}
 .mtitle{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:600;margin:0 0 9px}
 .mtitle span{font-size:12px;color:var(--muted);font-weight:400}
@@ -82,6 +86,9 @@ details[open] summary:before{content:"▾ "}
 .cues ol{margin:0;padding-left:17px}
 .cues li{margin:4px 0}
 .cues b{color:var(--fg)}
+.downgrade{margin-top:10px;background:var(--danger-soft);border:1px solid var(--danger);border-radius:9px;padding:10px 12px;font-size:12px;color:var(--fg)}
+.downgrade b{color:var(--danger)}
+.downgrade ul{margin:6px 0 0;padding-left:17px}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:-8px;margin-bottom:14px}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--fg);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:9}
@@ -95,7 +102,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}
  <header>
   <div>
    <h1>训练打卡 · 加速进阶版</h1>
-   <p class="sub">2026-12-17 → 2027-01-31 · 46 天 · 点日期打卡 · 数据只存本机浏览器</p>
+   <p class="sub">囚徒健身前四艺 + 走跑 / 单车 · 数据只存本机浏览器 · 第一阶段 · 加速进阶 · 2026-12-17 → 2027-01-31 · 46 天</p>
   </div>
   <button class="icon-btn" id="themeBtn" title="切换深浅色" aria-label="切换深浅色">◐</button>
  </header>
@@ -107,10 +114,11 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}
   <div class="stat"><div class="lb">有氧完成</div><div class="vl" id="sCar">0</div></div>
  </div>
  <div class="saved" id="savedText">数据自动保存在这台设备的浏览器里</div>
+ <div class="sync" id="syncBox" style="display:none"></div>
 
  <div class="notice">
-  <b>本月规则</b>：周一单车 · 周二力量 · 周三走跑（1/13、1/27 改为复测，只测不练）· 周四力量 · 周五恢复 · 周六力量 · 周日休息。<br>
-  <b>进阶</b>：墙壁俯卧撑、垂直引体已达标 → 第 3 周升第 2 式；折刀深蹲直接做主项；坐姿屈膝基线 15 次，留在第 1 式慢慢磨。<b>关节刺痛立即停，退回上一式。</b>
+  <b>进阶原则</b>：按基线精校：俯卧撑/垂直引体已达标，用 2 周 3 秒离心过渡后第 3 周升第 2 式；折刀深蹲基线 25 次直接做主项；坐姿屈膝基线 15 次留第 1 式慢慢磨。关节刺痛立即停、退回上一式。<br>
+  <b>周模板</b>：周一单车 · 周二力量 · 周三走跑（复测日改为只测不练）· 周四力量 · 周五恢复 · 周六力量 · 周日休息。
  </div>
 
  <div id="cal"></div>
@@ -127,24 +135,28 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}
   <button class="btn" id="expBtn">导出备份 (.json)</button>
   <button class="btn" id="impBtn">导入备份</button>
   <input type="file" id="impFile" accept="application/json" style="display:none">
+  <button class="btn" id="jumpToday">回到今天</button>
   <button class="btn" id="printBtn">打印日历</button>
   <button class="btn" id="resetBtn">清空重填</button>
  </div>
- <footer>单文件静态页面 · 可直接在 GitHub Pages 上使用 · 健康数据不上传</footer>
+ <footer>配置驱动 · 单文件静态页面 · GitHub Pages 可直接用 · 健康数据不上传</footer>
 </div>
 <div class="toast" id="toast"></div>
 
 <script>
-const DATA = {"days": [{"date": "2026-12-17", "m": 12, "day": 17, "wd": 3, "type": "strength", "title": "力量日 · 四艺", "target": "第1式+3″ 1×20 / 折刀(第2式) 1×12 / 第1式+3″ 1×20 / 第1式 1×8", "phase": "启动", "week": 1, "sets": ["第1式+3″ 1×20", "折刀(第2式) 1×12", "第1式+3″ 1×20", "第1式 1×8"], "tag": ""}, {"date": "2026-12-18", "m": 12, "day": 18, "wd": 4, "type": "recovery", "title": "主动恢复", "target": "散步 20–30′ + 拉伸 8–10′", "phase": "启动", "week": 1, "sets": ["第1式+3″ 1×20", "折刀(第2式) 1×12", "第1式+3″ 1×20", "第1式 1×8"], "tag": ""}, {"date": "2026-12-19", "m": 12, "day": 19, "wd": 5, "type": "strength", "title": "力量日 · 四艺", "target": "第1式+3″ 1×20 / 折刀(第2式) 1×12 / 第1式+3″ 1×20 / 第1式 1×8", "phase": "启动", "week": 1, "sets": ["第1式+3″ 1×20", "折刀(第2式) 1×12", "第1式+3″ 1×20", "第1式 1×8"], "tag": ""}, {"date": "2026-12-20", "m": 12, "day": 20, "wd": 6, "type": "rest", "title": "完全休息", "target": "不训练；可轻松散步 10–15′", "phase": "启动", "week": 1, "sets": ["第1式+3″ 1×20", "折刀(第2式) 1×12", "第1式+3″ 1×20", "第1式 1×8"], "tag": ""}, {"date": "2026-12-21", "m": 12, "day": 21, "wd": 0, "type": "bike", "title": "有氧 · 动感单车", "target": "中等阻力匀速 25–35′", "phase": "适应", "week": 2, "sets": ["第1式+3″ 1×25", "折刀(第2式) 1×15", "第1式+3″ 1×25", "第1式 1×10"], "tag": ""}, {"date": "2026-12-22", "m": 12, "day": 22, "wd": 1, "type": "strength", "title": "力量日 · 四艺", "target": "第1式+3″ 1×25 / 折刀(第2式) 1×15 / 第1式+3″ 1×25 / 第1式 1×10", "phase": "适应", "week": 2, "sets": ["第1式+3″ 1×25", "折刀(第2式) 1×15", "第1式+3″ 1×25", "第1式 1×10"], "tag": ""}, {"date": "2026-12-23", "m": 12, "day": 23, "wd": 2, "type": "walkrun", "title": "有氧 · 走跑结合", "target": "走跑 3′+走 2′ × 6 组（约 30′）", "phase": "适应", "week": 2, "sets": ["第1式+3″ 1×25", "折刀(第2式) 1×15", "第1式+3″ 1×25", "第1式 1×10"], "tag": ""}, {"date": "2026-12-24", "m": 12, "day": 24, "wd": 3, "type": "strength", "title": "力量日 · 四艺", "target": "第1式+3″ 1×25 / 折刀(第2式) 1×15 / 第1式+3″ 1×25 / 第1式 1×10", "phase": "适应", "week": 2, "sets": ["第1式+3″ 1×25", "折刀(第2式) 1×15", "第1式+3″ 1×25", "第1式 1×10"], "tag": ""}, {"date": "2026-12-25", "m": 12, "day": 25, "wd": 4, "type": "recovery", "title": "主动恢复", "target": "散步 20–30′ + 拉伸 8–10′", "phase": "适应", "week": 2, "sets": ["第1式+3″ 1×25", "折刀(第2式) 1×15", "第1式+3″ 1×25", "第1式 1×10"], "tag": ""}, {"date": "2026-12-26", "m": 12, "day": 26, "wd": 5, "type": "strength", "title": "力量日 · 四艺", "target": "第1式+3″ 1×25 / 折刀(第2式) 1×15 / 第1式+3″ 1×25 / 第1式 1×10", "phase": "适应", "week": 2, "sets": ["第1式+3″ 1×25", "折刀(第2式) 1×15", "第1式+3″ 1×25", "第1式 1×10"], "tag": ""}, {"date": "2026-12-27", "m": 12, "day": 27, "wd": 6, "type": "rest", "title": "完全休息", "target": "不训练；可轻松散步 10–15′", "phase": "适应", "week": 2, "sets": ["第1式+3″ 1×25", "折刀(第2式) 1×15", "第1式+3″ 1×25", "第1式 1×10"], "tag": ""}, {"date": "2026-12-28", "m": 12, "day": 28, "wd": 0, "type": "bike", "title": "有氧 · 动感单车", "target": "中等阻力匀速 25–35′", "phase": "打基础①", "week": 3, "sets": ["升第2式上斜 1×8–10", "折刀+3″ 2×12", "升第2式斜身 1×8", "第1式 2×10"], "tag": ""}, {"date": "2026-12-29", "m": 12, "day": 29, "wd": 1, "type": "strength", "title": "力量日 · 四艺", "target": "升第2式上斜 1×8–10 / 折刀+3″ 2×12 / 升第2式斜身 1×8 / 第1式 2×10", "phase": "打基础①", "week": 3, "sets": ["升第2式上斜 1×8–10", "折刀+3″ 2×12", "升第2式斜身 1×8", "第1式 2×10"], "tag": ""}, {"date": "2026-12-30", "m": 12, "day": 30, "wd": 2, "type": "walkrun", "title": "有氧 · 走跑结合", "target": "走跑 3′+走 2′ × 6 组（约 30′）", "phase": "打基础①", "week": 3, "sets": ["升第2式上斜 1×8–10", "折刀+3″ 2×12", "升第2式斜身 1×8", "第1式 2×10"], "tag": ""}, {"date": "2026-12-31", "m": 12, "day": 31, "wd": 3, "type": "strength", "title": "力量日 · 四艺", "target": "升第2式上斜 1×8–10 / 折刀+3″ 2×12 / 升第2式斜身 1×8 / 第1式 2×10", "phase": "打基础①", "week": 3, "sets": ["升第2式上斜 1×8–10", "折刀+3″ 2×12", "升第2式斜身 1×8", "第1式 2×10"], "tag": ""}, {"date": "2027-01-01", "m": 1, "day": 1, "wd": 4, "type": "recovery", "title": "主动恢复", "target": "散步 20–30′ + 拉伸 8–10′", "phase": "打基础①", "week": 3, "sets": ["升第2式上斜 1×8–10", "折刀+3″ 2×12", "升第2式斜身 1×8", "第1式 2×10"], "tag": ""}, {"date": "2027-01-02", "m": 1, "day": 2, "wd": 5, "type": "strength", "title": "力量日 · 四艺", "target": "升第2式上斜 1×8–10 / 折刀+3″ 2×12 / 升第2式斜身 1×8 / 第1式 2×10", "phase": "打基础①", "week": 3, "sets": ["升第2式上斜 1×8–10", "折刀+3″ 2×12", "升第2式斜身 1×8", "第1式 2×10"], "tag": ""}, {"date": "2027-01-03", "m": 1, "day": 3, "wd": 6, "type": "rest", "title": "完全休息", "target": "不训练；可轻松散步 10–15′", "phase": "打基础①", "week": 3, "sets": ["升第2式上斜 1×8–10", "折刀+3″ 2×12", "升第2式斜身 1×8", "第1式 2×10"], "tag": ""}, {"date": "2027-01-04", "m": 1, "day": 4, "wd": 0, "type": "bike", "title": "有氧 · 动感单车", "target": "中等阻力匀速 25–35′", "phase": "打基础②", "week": 4, "sets": ["第2式 2×10–12", "折刀 2×15", "第2式 2×10", "第1式 2×12"], "tag": ""}, {"date": "2027-01-05", "m": 1, "day": 5, "wd": 1, "type": "strength", "title": "力量日 · 四艺", "target": "第2式 2×10–12 / 折刀 2×15 / 第2式 2×10 / 第1式 2×12", "phase": "打基础②", "week": 4, "sets": ["第2式 2×10–12", "折刀 2×15", "第2式 2×10", "第1式 2×12"], "tag": ""}, {"date": "2027-01-06", "m": 1, "day": 6, "wd": 2, "type": "walkrun", "title": "有氧 · 走跑结合", "target": "走跑 3′+走 2′ × 6 组（约 30′）", "phase": "打基础②", "week": 4, "sets": ["第2式 2×10–12", "折刀 2×15", "第2式 2×10", "第1式 2×12"], "tag": ""}, {"date": "2027-01-07", "m": 1, "day": 7, "wd": 3, "type": "strength", "title": "力量日 · 四艺", "target": "第2式 2×10–12 / 折刀 2×15 / 第2式 2×10 / 第1式 2×12", "phase": "打基础②", "week": 4, "sets": ["第2式 2×10–12", "折刀 2×15", "第2式 2×10", "第1式 2×12"], "tag": ""}, {"date": "2027-01-08", "m": 1, "day": 8, "wd": 4, "type": "recovery", "title": "主动恢复", "target": "散步 20–30′ + 拉伸 8–10′", "phase": "打基础②", "week": 4, "sets": ["第2式 2×10–12", "折刀 2×15", "第2式 2×10", "第1式 2×12"], "tag": ""}, {"date": "2027-01-09", "m": 1, "day": 9, "wd": 5, "type": "strength", "title": "力量日 · 四艺", "target": "第2式 2×10–12 / 折刀 2×15 / 第2式 2×10 / 第1式 2×12", "phase": "打基础②", "week": 4, "sets": ["第2式 2×10–12", "折刀 2×15", "第2式 2×10", "第1式 2×12"], "tag": ""}, {"date": "2027-01-10", "m": 1, "day": 10, "wd": 6, "type": "rest", "title": "完全休息", "target": "不训练；可轻松散步 10–15′", "phase": "打基础②", "week": 4, "sets": ["第2式 2×10–12", "折刀 2×15", "第2式 2×10", "第1式 2×12"], "tag": ""}, {"date": "2027-01-11", "m": 1, "day": 11, "wd": 0, "type": "bike", "title": "有氧 · 动感单车", "target": "中等阻力匀速 25–35′", "phase": "巩固①", "week": 5, "sets": ["第2式 2×12–15", "折刀 2×18", "第2式 2×12", "第1式 2×14"], "tag": ""}, {"date": "2027-01-12", "m": 1, "day": 12, "wd": 1, "type": "strength", "title": "力量日 · 四艺", "target": "第2式 2×12–15 / 折刀 2×18 / 第2式 2×12 / 第1式 2×14", "phase": "巩固①", "week": 5, "sets": ["第2式 2×12–15", "折刀 2×18", "第2式 2×12", "第1式 2×14"], "tag": ""}, {"date": "2027-01-13", "m": 1, "day": 13, "wd": 2, "type": "retest", "title": "复测日（只测不练）", "target": "按基线相同测法复测 11 项", "phase": "巩固①", "week": 5, "sets": ["第2式 2×12–15", "折刀 2×18", "第2式 2×12", "第1式 2×14"], "tag": "复测"}, {"date": "2027-01-14", "m": 1, "day": 14, "wd": 3, "type": "strength", "title": "力量日 · 四艺", "target": "第2式 2×12–15 / 折刀 2×18 / 第2式 2×12 / 第1式 2×14", "phase": "巩固①", "week": 5, "sets": ["第2式 2×12–15", "折刀 2×18", "第2式 2×12", "第1式 2×14"], "tag": ""}, {"date": "2027-01-15", "m": 1, "day": 15, "wd": 4, "type": "recovery", "title": "主动恢复", "target": "散步 20–30′ + 拉伸 8–10′", "phase": "巩固①", "week": 5, "sets": ["第2式 2×12–15", "折刀 2×18", "第2式 2×12", "第1式 2×14"], "tag": ""}, {"date": "2027-01-16", "m": 1, "day": 16, "wd": 5, "type": "strength", "title": "力量日 · 四艺", "target": "第2式 2×12–15 / 折刀 2×18 / 第2式 2×12 / 第1式 2×14", "phase": "巩固①", "week": 5, "sets": ["第2式 2×12–15", "折刀 2×18", "第2式 2×12", "第1式 2×14"], "tag": ""}, {"date": "2027-01-17", "m": 1, "day": 17, "wd": 6, "type": "rest", "title": "完全休息", "target": "不训练；可轻松散步 10–15′", "phase": "巩固①", "week": 5, "sets": ["第2式 2×12–15", "折刀 2×18", "第2式 2×12", "第1式 2×14"], "tag": ""}, {"date": "2027-01-18", "m": 1, "day": 18, "wd": 0, "type": "bike", "title": "有氧 · 动感单车", "target": "中等阻力匀速 25–35′", "phase": "巩固②", "week": 6, "sets": ["第2式 2×15–18", "折刀 2×20", "第2式 2×15", "第1式 2×15"], "tag": ""}, {"date": "2027-01-19", "m": 1, "day": 19, "wd": 1, "type": "strength", "title": "力量日 · 四艺", "target": "第2式 2×15–18 / 折刀 2×20 / 第2式 2×15 / 第1式 2×15", "phase": "巩固②", "week": 6, "sets": ["第2式 2×15–18", "折刀 2×20", "第2式 2×15", "第1式 2×15"], "tag": ""}, {"date": "2027-01-20", "m": 1, "day": 20, "wd": 2, "type": "walkrun", "title": "有氧 · 走跑结合", "target": "走跑 3′+走 2′ × 6 组（约 30′）", "phase": "巩固②", "week": 6, "sets": ["第2式 2×15–18", "折刀 2×20", "第2式 2×15", "第1式 2×15"], "tag": ""}, {"date": "2027-01-21", "m": 1, "day": 21, "wd": 3, "type": "strength", "title": "力量日 · 四艺", "target": "第2式 2×15–18 / 折刀 2×20 / 第2式 2×15 / 第1式 2×15", "phase": "巩固②", "week": 6, "sets": ["第2式 2×15–18", "折刀 2×20", "第2式 2×15", "第1式 2×15"], "tag": ""}, {"date": "2027-01-22", "m": 1, "day": 22, "wd": 4, "type": "recovery", "title": "主动恢复", "target": "散步 20–30′ + 拉伸 8–10′", "phase": "巩固②", "week": 6, "sets": ["第2式 2×15–18", "折刀 2×20", "第2式 2×15", "第1式 2×15"], "tag": ""}, {"date": "2027-01-23", "m": 1, "day": 23, "wd": 5, "type": "strength", "title": "力量日 · 四艺", "target": "第2式 2×15–18 / 折刀 2×20 / 第2式 2×15 / 第1式 2×15", "phase": "巩固②", "week": 6, "sets": ["第2式 2×15–18", "折刀 2×20", "第2式 2×15", "第1式 2×15"], "tag": ""}, {"date": "2027-01-24", "m": 1, "day": 24, "wd": 6, "type": "rest", "title": "完全休息", "target": "不训练；可轻松散步 10–15′", "phase": "巩固②", "week": 6, "sets": ["第2式 2×15–18", "折刀 2×20", "第2式 2×15", "第1式 2×15"], "tag": ""}, {"date": "2027-01-25", "m": 1, "day": 25, "wd": 0, "type": "bike", "title": "有氧 · 动感单车", "target": "中等阻力匀速 25–35′", "phase": "期末", "week": 7, "sets": ["第2式 2×18–20", "折刀 2×22", "第2式 2×15–18", "第1式 2×16"], "tag": ""}, {"date": "2027-01-26", "m": 1, "day": 26, "wd": 1, "type": "strength", "title": "力量日 · 四艺", "target": "第2式 2×18–20 / 折刀 2×22 / 第2式 2×15–18 / 第1式 2×16", "phase": "期末", "week": 7, "sets": ["第2式 2×18–20", "折刀 2×22", "第2式 2×15–18", "第1式 2×16"], "tag": ""}, {"date": "2027-01-27", "m": 1, "day": 27, "wd": 2, "type": "retest", "title": "复测日（只测不练）", "target": "按基线相同测法复测 11 项", "phase": "期末", "week": 7, "sets": ["第2式 2×18–20", "折刀 2×22", "第2式 2×15–18", "第1式 2×16"], "tag": "复测"}, {"date": "2027-01-28", "m": 1, "day": 28, "wd": 3, "type": "strength", "title": "力量日 · 四艺", "target": "第2式 2×18–20 / 折刀 2×22 / 第2式 2×15–18 / 第1式 2×16", "phase": "期末", "week": 7, "sets": ["第2式 2×18–20", "折刀 2×22", "第2式 2×15–18", "第1式 2×16"], "tag": ""}, {"date": "2027-01-29", "m": 1, "day": 29, "wd": 4, "type": "recovery", "title": "主动恢复", "target": "散步 20–30′ + 拉伸 8–10′", "phase": "期末", "week": 7, "sets": ["第2式 2×18–20", "折刀 2×22", "第2式 2×15–18", "第1式 2×16"], "tag": ""}, {"date": "2027-01-30", "m": 1, "day": 30, "wd": 5, "type": "strength", "title": "力量日 · 四艺", "target": "第2式 2×18–20 / 折刀 2×22 / 第2式 2×15–18 / 第1式 2×16", "phase": "期末", "week": 7, "sets": ["第2式 2×18–20", "折刀 2×22", "第2式 2×15–18", "第1式 2×16"], "tag": ""}, {"date": "2027-01-31", "m": 1, "day": 31, "wd": 6, "type": "rest", "title": "完全休息", "target": "不训练；可轻松散步 10–15′", "phase": "期末", "week": 7, "sets": ["第2式 2×18–20", "折刀 2×22", "第2式 2×15–18", "第1式 2×16"], "tag": "期末评估"}], "baseline": [{"key": "rhr", "label": "静息心率", "unit": "次/分", "val": "72"}, {"key": "weight", "label": "体重", "unit": "kg", "val": "68.9"}, {"key": "waist", "label": "腰围（肚脐水平）", "unit": "cm", "val": "90"}, {"key": "wallpush", "label": "墙壁俯卧撑", "unit": "次", "val": "60"}, {"key": "boxsquat", "label": "箱式深蹲", "unit": "次", "val": "60"}, {"key": "jackknife", "label": "折刀深蹲", "unit": "次", "val": "25"}, {"key": "vpull", "label": "垂直引体", "unit": "次", "val": "60"}, {"key": "sitleg", "label": "坐姿屈膝", "unit": "次", "val": "15"}, {"key": "bal_l", "label": "单腿站立·左", "unit": "秒", "val": "300"}, {"key": "bal_r", "label": "单腿站立·右", "unit": "秒", "val": "160"}, {"key": "walk6", "label": "6 分钟快走", "unit": "米", "val": "580"}], "exNames": ["墙壁俯卧撑", "折刀深蹲", "垂直引体", "坐姿屈膝"], "cues": [["面对墙站立、双脚并拢，双手平放墙上与胸等高、与肩同宽。", "屈肘到前额轻触墙面，<b>下放 3 秒</b>；呼气推回，肘不锁死。", "第2式上斜俯卧撑：双手扶稳固台面、身体从头到脚跟成直线，下放 3 秒；台面越低越难。"], ["找<b>约膝盖高</b>的稳固物体，面朝它站立、双脚与肩同宽或略宽。", "双腿伸直、俯身双手扶物体，上身尽量与地面平行成「折刀姿势」，体重分一部分到手上。", "屈膝屈髋下蹲到<b>大腿后侧贴紧小腿</b>，停 1 秒；腿与手臂同时发力蹲起，起身缓慢防头晕。", "全程脚跟不离地、膝盖不内扣、不憋气。"], ["找<b>非常稳固</b>的门框边或栏杆，用力试拉确认不晃。脚尖距物体约 <b>8–15 厘米</b>，双手抓住（与肩同宽），手臂自然弯曲。", "身体缓慢<b>后倾</b>、同时伸直手臂，直到手臂几乎伸直、身体与地面成一定角度——这是起始姿势。", "保持身体像一块板，<b>把胸口拉向双手</b>回到直立位；后倾下放 3 秒。不耸肩、不蹬地，身后清空防摔。", "第2式斜身划船/水平引体：双手抓稳固桌面边缘或低横杆，身体后倾成直线，胸口拉向支撑点，3 秒还原；越直立越轻松。"], ["坐在椅子或床沿，身体<b>略微后倾</b>，双手抓住边沿；两腿伸直、双脚并拢，<b>脚跟离地几厘米（全程悬空）</b>。", "平缓抬起膝盖，直到膝盖距胸部约 <b>15–25 厘米</b>；呼气、腹肌收紧，停 1 秒。", "缓慢还原（<b>下放 3 秒</b>）、吸气；双脚沿一条直线移动，<b>整组完成前不落地</b>。"]], "start": "2026-12-17", "end": "2027-01-31"};
+const DATA = {"days": [{"date": "2026-12-17", "m": 12, "day": 17, "wd": 3, "type": "strength", "title": "力量日 · 四艺", "target": "第1式+3″ 1×20 / 折刀(第2式) 1×12 / 第1式+3″ 1×20 / 第1式 1×8", "phase": "启动", "week": 1, "sets": ["第1式+3″ 1×20", "折刀(第2式) 1×12", "第1式+3″ 1×20", "第1式 1×8"], "tag": ""}, {"date": "2026-12-18", "m": 12, "day": 18, "wd": 4, "type": "recovery", "title": "主动恢复", "target": "散步 20–30′ + 拉伸 8–10′", "phase": "启动", "week": 1, "sets": ["第1式+3″ 1×20", "折刀(第2式) 1×12", "第1式+3″ 1×20", "第1式 1×8"], "tag": ""}, {"date": "2026-12-19", "m": 12, "day": 19, "wd": 5, "type": "strength", "title": "力量日 · 四艺", "target": "第1式+3″ 1×20 / 折刀(第2式) 1×12 / 第1式+3″ 1×20 / 第1式 1×8", "phase": "启动", "week": 1, "sets": ["第1式+3″ 1×20", "折刀(第2式) 1×12", "第1式+3″ 1×20", "第1式 1×8"], "tag": ""}, {"date": "2026-12-20", "m": 12, "day": 20, "wd": 6, "type": "rest", "title": "完全休息", "target": "不训练；可轻松散步 10–15′", "phase": "启动", "week": 1, "sets": ["第1式+3″ 1×20", "折刀(第2式) 1×12", "第1式+3″ 1×20", "第1式 1×8"], "tag": ""}, {"date": "2026-12-21", "m": 12, "day": 21, "wd": 0, "type": "bike", "title": "有氧 · 动感单车", "target": "中等阻力匀速 20′", "phase": "适应", "week": 2, "sets": ["第1式+3″ 1×25", "折刀(第2式) 1×15", "第1式+3″ 1×25", "第1式 1×10"], "tag": ""}, {"date": "2026-12-22", "m": 12, "day": 22, "wd": 1, "type": "strength", "title": "力量日 · 四艺", "target": "第1式+3″ 1×25 / 折刀(第2式) 1×15 / 第1式+3″ 1×25 / 第1式 1×10", "phase": "适应", "week": 2, "sets": ["第1式+3″ 1×25", "折刀(第2式) 1×15", "第1式+3″ 1×25", "第1式 1×10"], "tag": ""}, {"date": "2026-12-23", "m": 12, "day": 23, "wd": 2, "type": "walkrun", "title": "有氧 · 走跑结合", "target": "跑1′+走2′ × 5组（约15′）", "phase": "适应", "week": 2, "sets": ["第1式+3″ 1×25", "折刀(第2式) 1×15", "第1式+3″ 1×25", "第1式 1×10"], "tag": ""}, {"date": "2026-12-24", "m": 12, "day": 24, "wd": 3, "type": "strength", "title": "力量日 · 四艺", "target": "第1式+3″ 1×25 / 折刀(第2式) 1×15 / 第1式+3″ 1×25 / 第1式 1×10", "phase": "适应", "week": 2, "sets": ["第1式+3″ 1×25", "折刀(第2式) 1×15", "第1式+3″ 1×25", "第1式 1×10"], "tag": ""}, {"date": "2026-12-25", "m": 12, "day": 25, "wd": 4, "type": "recovery", "title": "主动恢复", "target": "散步 20–30′ + 拉伸 8–10′", "phase": "适应", "week": 2, "sets": ["第1式+3″ 1×25", "折刀(第2式) 1×15", "第1式+3″ 1×25", "第1式 1×10"], "tag": ""}, {"date": "2026-12-26", "m": 12, "day": 26, "wd": 5, "type": "strength", "title": "力量日 · 四艺", "target": "第1式+3″ 1×25 / 折刀(第2式) 1×15 / 第1式+3″ 1×25 / 第1式 1×10", "phase": "适应", "week": 2, "sets": ["第1式+3″ 1×25", "折刀(第2式) 1×15", "第1式+3″ 1×25", "第1式 1×10"], "tag": ""}, {"date": "2026-12-27", "m": 12, "day": 27, "wd": 6, "type": "rest", "title": "完全休息", "target": "不训练；可轻松散步 10–15′", "phase": "适应", "week": 2, "sets": ["第1式+3″ 1×25", "折刀(第2式) 1×15", "第1式+3″ 1×25", "第1式 1×10"], "tag": ""}, {"date": "2026-12-28", "m": 12, "day": 28, "wd": 0, "type": "bike", "title": "有氧 · 动感单车", "target": "中等阻力匀速 22′", "phase": "打基础①", "week": 3, "sets": ["升第2式上斜 1×8–10", "折刀+3″ 2×12", "升第2式斜身 1×8", "第1式 2×10"], "tag": ""}, {"date": "2026-12-29", "m": 12, "day": 29, "wd": 1, "type": "strength", "title": "力量日 · 四艺", "target": "升第2式上斜 1×8–10 / 折刀+3″ 2×12 / 升第2式斜身 1×8 / 第1式 2×10", "phase": "打基础①", "week": 3, "sets": ["升第2式上斜 1×8–10", "折刀+3″ 2×12", "升第2式斜身 1×8", "第1式 2×10"], "tag": ""}, {"date": "2026-12-30", "m": 12, "day": 30, "wd": 2, "type": "walkrun", "title": "有氧 · 走跑结合", "target": "跑1′+走2′ × 6组（约18′）", "phase": "打基础①", "week": 3, "sets": ["升第2式上斜 1×8–10", "折刀+3″ 2×12", "升第2式斜身 1×8", "第1式 2×10"], "tag": ""}, {"date": "2026-12-31", "m": 12, "day": 31, "wd": 3, "type": "strength", "title": "力量日 · 四艺", "target": "升第2式上斜 1×8–10 / 折刀+3″ 2×12 / 升第2式斜身 1×8 / 第1式 2×10", "phase": "打基础①", "week": 3, "sets": ["升第2式上斜 1×8–10", "折刀+3″ 2×12", "升第2式斜身 1×8", "第1式 2×10"], "tag": ""}, {"date": "2027-01-01", "m": 1, "day": 1, "wd": 4, "type": "recovery", "title": "主动恢复", "target": "散步 20–30′ + 拉伸 8–10′", "phase": "打基础①", "week": 3, "sets": ["升第2式上斜 1×8–10", "折刀+3″ 2×12", "升第2式斜身 1×8", "第1式 2×10"], "tag": ""}, {"date": "2027-01-02", "m": 1, "day": 2, "wd": 5, "type": "strength", "title": "力量日 · 四艺", "target": "升第2式上斜 1×8–10 / 折刀+3″ 2×12 / 升第2式斜身 1×8 / 第1式 2×10", "phase": "打基础①", "week": 3, "sets": ["升第2式上斜 1×8–10", "折刀+3″ 2×12", "升第2式斜身 1×8", "第1式 2×10"], "tag": ""}, {"date": "2027-01-03", "m": 1, "day": 3, "wd": 6, "type": "rest", "title": "完全休息", "target": "不训练；可轻松散步 10–15′", "phase": "打基础①", "week": 3, "sets": ["升第2式上斜 1×8–10", "折刀+3″ 2×12", "升第2式斜身 1×8", "第1式 2×10"], "tag": ""}, {"date": "2027-01-04", "m": 1, "day": 4, "wd": 0, "type": "bike", "title": "有氧 · 动感单车", "target": "中等阻力匀速 25′", "phase": "打基础②", "week": 4, "sets": ["第2式 2×10–12", "折刀 2×15", "第2式 2×10", "第1式 2×12"], "tag": ""}, {"date": "2027-01-05", "m": 1, "day": 5, "wd": 1, "type": "strength", "title": "力量日 · 四艺", "target": "第2式 2×10–12 / 折刀 2×15 / 第2式 2×10 / 第1式 2×12", "phase": "打基础②", "week": 4, "sets": ["第2式 2×10–12", "折刀 2×15", "第2式 2×10", "第1式 2×12"], "tag": ""}, {"date": "2027-01-06", "m": 1, "day": 6, "wd": 2, "type": "walkrun", "title": "有氧 · 走跑结合", "target": "跑1.5′+走2′ × 6组（约21′）", "phase": "打基础②", "week": 4, "sets": ["第2式 2×10–12", "折刀 2×15", "第2式 2×10", "第1式 2×12"], "tag": ""}, {"date": "2027-01-07", "m": 1, "day": 7, "wd": 3, "type": "strength", "title": "力量日 · 四艺", "target": "第2式 2×10–12 / 折刀 2×15 / 第2式 2×10 / 第1式 2×12", "phase": "打基础②", "week": 4, "sets": ["第2式 2×10–12", "折刀 2×15", "第2式 2×10", "第1式 2×12"], "tag": ""}, {"date": "2027-01-08", "m": 1, "day": 8, "wd": 4, "type": "recovery", "title": "主动恢复", "target": "散步 20–30′ + 拉伸 8–10′", "phase": "打基础②", "week": 4, "sets": ["第2式 2×10–12", "折刀 2×15", "第2式 2×10", "第1式 2×12"], "tag": ""}, {"date": "2027-01-09", "m": 1, "day": 9, "wd": 5, "type": "strength", "title": "力量日 · 四艺", "target": "第2式 2×10–12 / 折刀 2×15 / 第2式 2×10 / 第1式 2×12", "phase": "打基础②", "week": 4, "sets": ["第2式 2×10–12", "折刀 2×15", "第2式 2×10", "第1式 2×12"], "tag": ""}, {"date": "2027-01-10", "m": 1, "day": 10, "wd": 6, "type": "rest", "title": "完全休息", "target": "不训练；可轻松散步 10–15′", "phase": "打基础②", "week": 4, "sets": ["第2式 2×10–12", "折刀 2×15", "第2式 2×10", "第1式 2×12"], "tag": ""}, {"date": "2027-01-11", "m": 1, "day": 11, "wd": 0, "type": "bike", "title": "有氧 · 动感单车", "target": "中等阻力匀速 28′", "phase": "巩固①", "week": 5, "sets": ["第2式 2×12–15", "折刀 2×18", "第2式 2×12", "第1式 2×14"], "tag": ""}, {"date": "2027-01-12", "m": 1, "day": 12, "wd": 1, "type": "strength", "title": "力量日 · 四艺", "target": "第2式 2×12–15 / 折刀 2×18 / 第2式 2×12 / 第1式 2×14", "phase": "巩固①", "week": 5, "sets": ["第2式 2×12–15", "折刀 2×18", "第2式 2×12", "第1式 2×14"], "tag": ""}, {"date": "2027-01-13", "m": 1, "day": 13, "wd": 2, "type": "retest", "title": "复测日（只测不练）", "target": "按基线相同测法复测 11 项", "phase": "巩固①", "week": 5, "sets": ["第2式 2×12–15", "折刀 2×18", "第2式 2×12", "第1式 2×14"], "tag": "复测"}, {"date": "2027-01-14", "m": 1, "day": 14, "wd": 3, "type": "strength", "title": "力量日 · 四艺", "target": "第2式 2×12–15 / 折刀 2×18 / 第2式 2×12 / 第1式 2×14", "phase": "巩固①", "week": 5, "sets": ["第2式 2×12–15", "折刀 2×18", "第2式 2×12", "第1式 2×14"], "tag": ""}, {"date": "2027-01-15", "m": 1, "day": 15, "wd": 4, "type": "recovery", "title": "主动恢复", "target": "散步 20–30′ + 拉伸 8–10′", "phase": "巩固①", "week": 5, "sets": ["第2式 2×12–15", "折刀 2×18", "第2式 2×12", "第1式 2×14"], "tag": ""}, {"date": "2027-01-16", "m": 1, "day": 16, "wd": 5, "type": "strength", "title": "力量日 · 四艺", "target": "第2式 2×12–15 / 折刀 2×18 / 第2式 2×12 / 第1式 2×14", "phase": "巩固①", "week": 5, "sets": ["第2式 2×12–15", "折刀 2×18", "第2式 2×12", "第1式 2×14"], "tag": ""}, {"date": "2027-01-17", "m": 1, "day": 17, "wd": 6, "type": "rest", "title": "完全休息", "target": "不训练；可轻松散步 10–15′", "phase": "巩固①", "week": 5, "sets": ["第2式 2×12–15", "折刀 2×18", "第2式 2×12", "第1式 2×14"], "tag": ""}, {"date": "2027-01-18", "m": 1, "day": 18, "wd": 0, "type": "bike", "title": "有氧 · 动感单车", "target": "中等阻力匀速 30′", "phase": "巩固②", "week": 6, "sets": ["第2式 2×15–18", "折刀 2×20", "第2式 2×15", "第1式 2×15"], "tag": ""}, {"date": "2027-01-19", "m": 1, "day": 19, "wd": 1, "type": "strength", "title": "力量日 · 四艺", "target": "第2式 2×15–18 / 折刀 2×20 / 第2式 2×15 / 第1式 2×15", "phase": "巩固②", "week": 6, "sets": ["第2式 2×15–18", "折刀 2×20", "第2式 2×15", "第1式 2×15"], "tag": ""}, {"date": "2027-01-20", "m": 1, "day": 20, "wd": 2, "type": "walkrun", "title": "有氧 · 走跑结合", "target": "跑2′+走1.5′ × 7组（约25′）", "phase": "巩固②", "week": 6, "sets": ["第2式 2×15–18", "折刀 2×20", "第2式 2×15", "第1式 2×15"], "tag": ""}, {"date": "2027-01-21", "m": 1, "day": 21, "wd": 3, "type": "strength", "title": "力量日 · 四艺", "target": "第2式 2×15–18 / 折刀 2×20 / 第2式 2×15 / 第1式 2×15", "phase": "巩固②", "week": 6, "sets": ["第2式 2×15–18", "折刀 2×20", "第2式 2×15", "第1式 2×15"], "tag": ""}, {"date": "2027-01-22", "m": 1, "day": 22, "wd": 4, "type": "recovery", "title": "主动恢复", "target": "散步 20–30′ + 拉伸 8–10′", "phase": "巩固②", "week": 6, "sets": ["第2式 2×15–18", "折刀 2×20", "第2式 2×15", "第1式 2×15"], "tag": ""}, {"date": "2027-01-23", "m": 1, "day": 23, "wd": 5, "type": "strength", "title": "力量日 · 四艺", "target": "第2式 2×15–18 / 折刀 2×20 / 第2式 2×15 / 第1式 2×15", "phase": "巩固②", "week": 6, "sets": ["第2式 2×15–18", "折刀 2×20", "第2式 2×15", "第1式 2×15"], "tag": ""}, {"date": "2027-01-24", "m": 1, "day": 24, "wd": 6, "type": "rest", "title": "完全休息", "target": "不训练；可轻松散步 10–15′", "phase": "巩固②", "week": 6, "sets": ["第2式 2×15–18", "折刀 2×20", "第2式 2×15", "第1式 2×15"], "tag": ""}, {"date": "2027-01-25", "m": 1, "day": 25, "wd": 0, "type": "bike", "title": "有氧 · 动感单车", "target": "中等阻力匀速 35–40′", "phase": "期末", "week": 7, "sets": ["第2式 2×18–20", "折刀 2×22", "第2式 2×15–18", "第1式 2×16"], "tag": ""}, {"date": "2027-01-26", "m": 1, "day": 26, "wd": 1, "type": "strength", "title": "力量日 · 四艺", "target": "第2式 2×18–20 / 折刀 2×22 / 第2式 2×15–18 / 第1式 2×16", "phase": "期末", "week": 7, "sets": ["第2式 2×18–20", "折刀 2×22", "第2式 2×15–18", "第1式 2×16"], "tag": ""}, {"date": "2027-01-27", "m": 1, "day": 27, "wd": 2, "type": "retest", "title": "复测日（只测不练）", "target": "按基线相同测法复测 11 项", "phase": "期末", "week": 7, "sets": ["第2式 2×18–20", "折刀 2×22", "第2式 2×15–18", "第1式 2×16"], "tag": "复测"}, {"date": "2027-01-28", "m": 1, "day": 28, "wd": 3, "type": "strength", "title": "力量日 · 四艺", "target": "第2式 2×18–20 / 折刀 2×22 / 第2式 2×15–18 / 第1式 2×16", "phase": "期末", "week": 7, "sets": ["第2式 2×18–20", "折刀 2×22", "第2式 2×15–18", "第1式 2×16"], "tag": ""}, {"date": "2027-01-29", "m": 1, "day": 29, "wd": 4, "type": "recovery", "title": "主动恢复", "target": "散步 20–30′ + 拉伸 8–10′", "phase": "期末", "week": 7, "sets": ["第2式 2×18–20", "折刀 2×22", "第2式 2×15–18", "第1式 2×16"], "tag": ""}, {"date": "2027-01-30", "m": 1, "day": 30, "wd": 5, "type": "strength", "title": "力量日 · 四艺", "target": "第2式 2×18–20 / 折刀 2×22 / 第2式 2×15–18 / 第1式 2×16", "phase": "期末", "week": 7, "sets": ["第2式 2×18–20", "折刀 2×22", "第2式 2×15–18", "第1式 2×16"], "tag": ""}, {"date": "2027-01-31", "m": 1, "day": 31, "wd": 6, "type": "rest", "title": "完全休息", "target": "不训练；可轻松散步 10–15′", "phase": "期末", "week": 7, "sets": ["第2式 2×18–20", "折刀 2×22", "第2式 2×15–18", "第1式 2×16"], "tag": ""}], "baseline": [{"key": "rhr", "label": "静息心率", "unit": "次/分", "val": "72"}, {"key": "weight", "label": "体重", "unit": "kg", "val": "68.9"}, {"key": "waist", "label": "腰围（肚脐水平）", "unit": "cm", "val": "90"}, {"key": "wallpush", "label": "墙壁俯卧撑", "unit": "次", "val": "60"}, {"key": "boxsquat", "label": "箱式深蹲", "unit": "次", "val": "60"}, {"key": "jackknife", "label": "折刀深蹲", "unit": "次", "val": "25"}, {"key": "vpull", "label": "垂直引体", "unit": "次", "val": "60"}, {"key": "sitleg", "label": "坐姿屈膝", "unit": "次", "val": "15"}, {"key": "bal_l", "label": "单腿站立·左", "unit": "秒", "val": "300"}, {"key": "bal_r", "label": "单腿站立·右", "unit": "秒", "val": "160"}, {"key": "walk6", "label": "6 分钟快走", "unit": "米", "val": "580"}], "exNames": ["墙壁俯卧撑", "折刀深蹲", "垂直引体", "坐姿屈膝"], "cues": [["面对墙站立、双脚并拢，双手平放墙上与胸等高、与肩同宽。", "屈肘到前额轻触墙面，<b>下放 3 秒</b>；呼气推回，肘不锁死。", "第2式上斜俯卧撑：双手扶稳固台面、身体从头到脚跟成直线，下放 3 秒；台面越低越难。"], ["找<b>约膝盖高</b>的稳固物体，面朝它站立、双脚与肩同宽或略宽。", "双腿伸直、俯身双手扶物体，上身尽量与地面平行成「折刀姿势」，体重分一部分到手上。", "屈膝屈髋下蹲到<b>大腿后侧贴紧小腿</b>，停 1 秒；腿与手臂同时发力蹲起，起身缓慢防头晕。", "全程脚跟不离地、膝盖不内扣、不憋气。"], ["找<b>非常稳固</b>的门框边或栏杆，用力试拉确认不晃。脚尖距物体约 <b>8–15 厘米</b>，双手抓住（与肩同宽），手臂自然弯曲。", "身体缓慢<b>后倾</b>、同时伸直手臂，直到手臂几乎伸直、身体与地面成一定角度——这是起始姿势。", "保持身体像一块板，<b>把胸口拉向双手</b>回到直立位；后倾下放 3 秒。不耸肩、不蹬地，身后清空防摔。", "第2式斜身划船/水平引体：双手抓稳固桌面边缘或低横杆，身体后倾成直线，胸口拉向支撑点，3 秒还原；越直立越轻松。"], ["坐在椅子或床沿，身体<b>略微后倾</b>，双手抓住边沿；两腿伸直、双脚并拢，<b>脚跟离地几厘米（全程悬空）</b>。", "平缓抬起膝盖，直到膝盖距胸部约 <b>15–25 厘米</b>；呼气、腹肌收紧，停 1 秒。", "缓慢还原（<b>下放 3 秒</b>）、吸气；双脚沿一条直线移动，<b>整组完成前不落地</b>。"]], "start": "2026-12-17", "end": "2027-01-31", "typeLabels": {"strength": "力量", "walkrun": "走跑", "bike": "单车", "recovery": "恢复", "rest": "休息", "retest": "复测"}, "options": {"joint": ["0 无痛", "1 轻微", "2 疼痛·已停"], "mood": ["1 很差", "2 偏差", "3 一般", "4 良好", "5 很好"], "feel": ["轻松", "中等", "吃力"]}, "meta": {"title": "训练打卡 · 加速进阶版", "subtitle": "囚徒健身前四艺 + 走跑 / 单车 · 数据只存本机浏览器", "principle": "按基线精校：俯卧撑/垂直引体已达标，用 2 周 3 秒离心过渡后第 3 周升第 2 式；折刀深蹲基线 25 次直接做主项；坐姿屈膝基线 15 次留第 1 式慢慢磨。关节刺痛立即停、退回上一式。", "stageName": "第一阶段 · 加速进阶", "checkinKey": "convict_checkin_v1", "prevStageKey": "", "baselineSourceKey": "convict_baseline_v1", "fieldMap": {"rhr": "rhr", "weight": "weight", "waist": "waist", "wallpush": "wallpush", "boxsquat": "boxsquat", "jackknife": "jackknife", "vpull": "vpull", "sitleg": "sitleg", "bal_l": "bal_l", "bal_r": "bal_r", "walk6": "walk_dist"}, "total": 46}};
 const DAYS = DATA.days;
-const KEY = "convict_checkin_v1";
+const M = DATA.meta;
+const KEY = M.checkinKey;
 const THEME_KEY = "convict_theme";
 let selected = null;
 let state = {status:{}, values:{}, notes:{}, updatedAt:""};
-const TODAY = new Date().toISOString().slice(0,10);
-
+// 修复：用本地日期，不用 UTC 的 toISOString
+function localToday(){const n=new Date();return n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0");}
+const TODAY = localToday();
 const STATUS_ICON = {done:"✓", skipped:"×"};
-const TYPE_LABEL = {strength:"力量", walkrun:"走跑", bike:"单车", recovery:"恢复", rest:"休息", retest:"复测"};
+const TL = DATA.typeLabels;
+const OPT = DATA.options;
 
 function load(){
   try{ const raw=localStorage.getItem(KEY); if(raw) state={...state,...JSON.parse(raw)}; }catch(e){}
@@ -158,6 +170,53 @@ function save(){
 function toast(m){const el=document.getElementById("toast");el.textContent=m;el.classList.add("show");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("show"),1800);}
 function vk(d,k){return d+"|"+k;}
 function val(d,k){return state.values[vk(d,k)]??"";}
+
+// 修复：两页数据打通 + 上一阶段复测值结转基线
+function importBaseline(){
+  let notes=[];
+  try{
+    const raw=localStorage.getItem(M.baselineSourceKey);
+    if(raw){
+      const b=JSON.parse(raw);
+      let n=0;
+      DATA.baseline.forEach(item=>{
+        const srcKey=M.fieldMap[item.key];
+        const v=b.values && b.values[srcKey];
+        if(v!==undefined && v!=="" && v!==null){
+          const dk="__base_"+item.key;
+          if(state.values[dk]===undefined){state.values[dk]=String(v);n++;}
+        }
+      });
+      if(n>0) notes.push("已从基线打卡页读入 "+n+" 项实测值");
+    }
+  }catch(e){}
+  if(M.prevStageKey){
+    try{
+      const raw=localStorage.getItem(M.prevStageKey);
+      if(raw){
+        const p=JSON.parse(raw);
+        const retests=DAYS.filter(d=>d.type==="retest");
+        let n=0;
+        retests.forEach(rd=>{
+          DATA.baseline.forEach(item=>{
+            const v=p.values && p.values[vk(rd.date,item.key)];
+            if(v!==undefined && v!=="" && v!==null){
+              const dk="__base_"+item.key;
+              state.values[dk]=String(v);n++;
+            }
+          });
+        });
+        if(n>0) notes.push("已从上阶段复测结转 "+n+" 项为新基线");
+      }
+    }catch(e){}
+  }
+  if(notes.length){
+    save();
+    const box=document.getElementById("syncBox");
+    box.style.display="block";
+    box.innerHTML="<b>数据已同步</b> · "+notes.join("；")+"。展开下方「基线数据」可查看。";
+  }
+}
 
 function renderStats(){
   const done=DAYS.filter(d=>state.status[d.date]==="done").length;
@@ -178,16 +237,18 @@ function renderStats(){
 function renderCal(){
   const box=document.getElementById("cal");
   let h="";
-  [12,1].forEach(m=>{
-    const months=DAYS.filter(d=>d.m===m);
-    const first=months[0], lead=first.wd;
-    h+='<div class="month"><div class="mtitle">'+(m===12?"2026 年 12 月":"2027 年 1 月")+'<span>'+months.length+' 天</span></div><div class="grid">';
+  const months=[...new Set(DAYS.map(d=>d.m))];
+  months.forEach(m=>{
+    const mons=DAYS.filter(d=>d.m===m);
+    const lead=mons[0].wd;
+    const y=DAYS.find(d=>d.m===m).date.slice(0,4);
+    h+='<div class="month"><div class="mtitle">'+(y+" 年 "+m+" 月")+'<span>'+mons.length+' 天</span></div><div class="grid">';
     ["一","二","三","四","五","六","日"].forEach(w=>h+='<div class="wdh">'+w+'</div>');
     for(let i=0;i<lead;i++) h+='<div class="cell empty"></div>';
-    months.forEach(d=>{
+    mons.forEach(d=>{
       const st=state.status[d.date]||"";
       const cls=["cell", st==="done"?"done":"", st==="skipped"?"skipped":"", d.date===TODAY?"today":"", d.type==="retest"?"retest":"", selected===d.date?"sel":""].filter(Boolean).join(" ");
-      h+='<div class="'+cls+'" data-date="'+d.date+'"><div class="dt">'+d.day+'</div><div class="tp">'+TYPE_LABEL[d.type]+'</div><div class="mk">'+(STATUS_ICON[st]||"")+'</div></div>';
+      h+='<div class="'+cls+'" data-date="'+d.date+'"><div class="dt">'+d.day+'</div><div class="tp">'+TL[d.type]+'</div><div class="mk">'+(STATUS_ICON[st]||"")+'</div></div>';
     });
     h+='</div></div>';
   });
@@ -195,9 +256,10 @@ function renderCal(){
   box.querySelectorAll(".cell[data-date]").forEach(c=>c.addEventListener("click",()=>{selected=c.dataset.date;renderCal();renderDetail();document.getElementById("detail").scrollIntoView({behavior:"smooth",block:"start"});}));
 }
 
-function inputRow(d,k,label,unit,ph){
+function inputRow(d,k,label,unit,ph,baseVal){
   const v=val(d.date,k);
-  return '<div class="exrow"><span>'+label+'</span><input type="number" min="0" step="any" inputmode="decimal" data-k="'+k+'" placeholder="'+(ph||"数值")+'" value="'+v+'"><span style="font-size:11px;color:var(--muted)">'+(unit||"")+'</span></div>';
+  const shown = v!=="" ? v : (baseVal||"");
+  return '<div class="exrow"><span>'+label+'</span><input type="number" min="0" step="any" inputmode="decimal" data-k="'+k+'" placeholder="'+(ph||"数值")+'" value="'+shown+'"><span style="font-size:11px;color:var(--muted)">'+(unit||"")+'</span></div>';
 }
 function selRow(d,k,label,opts){
   const v=val(d.date,k);
@@ -205,6 +267,13 @@ function selRow(d,k,label,opts){
 }
 function chkRow(d,k,label){
   return '<label class="chk"><input type="checkbox" data-k="'+k+'"'+(val(d.date,k)==="1"?" checked":"")+'>'+label+'</label>';
+}
+
+function downgradeHTML(){
+  return '<div class="downgrade" id="dgBox"><b>已记录关节疼痛 — 请执行降级</b><ul>'+
+    '<li>疼痛动作立即停做，改更简单的变式（上斜俯卧撑→墙壁俯卧撑、折刀深蹲→箱式深蹲、斜身引体→更直立、坐姿屈膝→缩小幅度）</li>'+
+    '<li>疼痛持续 &gt; 48 小时：休息并就医</li>'+
+    '<li>可继续做无痛的其他动作；今日仍可打卡，但请在备注写明哪个动作降级</li></ul></div>';
 }
 
 function renderDetail(){
@@ -222,17 +291,19 @@ function renderDetail(){
       body+='<div class="exrow"><div class="nm"><span>'+(i+1)+'. '+nm+'</span><span class="tg">'+d.sets[i]+'</span></div><input type="number" min="0" inputmode="numeric" data-k="ex'+i+'_sets" placeholder="组数" value="'+val(d.date,"ex"+i+"_sets")+'"><input type="number" min="0" inputmode="numeric" data-k="ex'+i+'_reps" placeholder="次数" value="'+val(d.date,"ex"+i+"_reps")+'"></div>';
     });
     body+=chkRow(d,"coord","协调性 5 分钟（单腿站立 + 鸟狗式）已完成");
-    body+=selRow(d,"joint","关节感觉",["0 无痛","1 轻微","2 疼痛·已停"]);
-    body+=selRow(d,"mood","今日状态",["1 很差","2 偏差","3 一般","4 良好","5 很好"]);
+    body+=selRow(d,"joint","关节感觉",OPT.joint);
+    body+=selRow(d,"mood","今日状态",OPT.mood);
+    body+='<div id="dgSlot"></div>';
     body+='<details><summary>四艺动作要领（点开查看）</summary>'+DATA.cues.map((cs,i)=>'<div class="cues"><b>'+DATA.exNames[i]+'</b><ol>'+cs.map(c=>'<li>'+c+'</li>').join('')+'</ol></div>').join('')+'</details>';
   } else if(d.type==="retest"){
-    body+='<div class="target"><b>复测日：只测不练</b>。按 12/16 基线相同测法记录 <b>11 项</b>，测完即可，不叠加力量训练。</div>';
+    body+='<div class="target"><b>复测日：只测不练</b>。按 '+M.baselineDate+' 基线相同测法记录 '+DATA.baseline.length+' 项，测完即可，不叠加力量训练。</div>';
     DATA.baseline.forEach(b=>{ body+=inputRow(d,b.key,b.label,b.unit,b.val); });
   } else if(d.type==="walkrun"||d.type==="bike"){
-    body+='<div class="target">今日目标：<b>'+d.target+'</b></div>';
+    body+='<div class="target">今日目标：<b>'+(d.target||"按自身状态中低强度进行")+'</b></div>';
     body+=inputRow(d,"mins",d.type==="bike"?"踩踏时长":"走跑总时长","分钟","例如 30");
-    body+=selRow(d,"feel","主观感受",["轻松","中等","吃力"]);
-    body+=selRow(d,"joint","关节感觉",["0 无痛","1 轻微","2 疼痛·已停"]);
+    body+=selRow(d,"feel","主观感受",OPT.feel);
+    body+=selRow(d,"joint","关节感觉",OPT.joint);
+    body+='<div id="dgSlot"></div>';
   } else if(d.type==="recovery"){
     body+='<div class="target">今日目标：<b>'+d.target+'</b>。恢复不是偷懒，是变强的环节。</div>';
     body+=chkRow(d,"walk","轻松散步 20–30 分钟已完成");
@@ -253,9 +324,19 @@ function renderDetail(){
       if(k==="_notes") state.notes[d.date]=inp.value;
       else if(inp.type==="checkbox") state.values[vk(d.date,k)]=inp.checked?"1":"";
       else state.values[vk(d.date,k)]=inp.value;
+      // 修复：关节疼痛联动降级提示
+      if(k==="joint"){
+        const slot=el.querySelector("#dgSlot");
+        if(slot) slot.innerHTML = inp.value.indexOf("2")===0 ? downgradeHTML() : "";
+      }
       save();
     });
   });
+  // 初次渲染时若已选疼痛也显示
+  const jsel=el.querySelector('[data-k="joint"]');
+  if(jsel && jsel.value.indexOf("2")===0){
+    const slot=el.querySelector("#dgSlot"); if(slot) slot.innerHTML=downgradeHTML();
+  }
   document.getElementById("doneBtn").addEventListener("click",()=>setStatus(d.date,"done"));
   document.getElementById("skipBtn").addEventListener("click",()=>setStatus(d.date,"skipped"));
   const cb=document.getElementById("clearBtn");
@@ -268,14 +349,34 @@ function setStatus(date,s){
 }
 
 function renderBase(){
-  document.getElementById("baseBox").innerHTML='<ol>'+DATA.baseline.map(b=>'<li>'+b.label+'：<b>'+b.val+' '+b.unit+'</b></li>').join('')+'</ol><div style="margin-top:8px">对照：俯卧撑/引体已达标，第 3 周升第 2 式；折刀深蹲 25 次直接做主项；坐姿屈膝 15 次留在第 1 式；右腿平衡 160″ 明显弱于左腿 300″，协调性训练重点补右侧。</div>';
+  document.getElementById("baseBox").innerHTML='<ol>'+DATA.baseline.map(b=>{
+    const cur=state.values["__base_"+b.key];
+    const v=(cur!==undefined&&cur!=="")?cur:b.val;
+    return '<li>'+b.label+'：<b>'+v+' '+b.unit+'</b></li>';
+  }).join('')+'</ol><div style="margin-top:8px">对照：俯卧撑/引体已达标，第 3 周升第 2 式；折刀深蹲 25 次直接做主项；坐姿屈膝 15 次留在第 1 式；右腿平衡 160″ 明显弱于左腿 300″，协调性训练重点补右侧。</div>';
+}
+
+// 修复：自动定位今天
+function goToday(){
+  const d=DAYS.find(x=>x.date===TODAY);
+  if(!d){toast("今天不在本阶段日期范围内");return;}
+  selected=TODAY;renderCal();renderDetail();
+  document.getElementById("detail").scrollIntoView({behavior:"smooth",block:"start"});
+  toast("已定位到今天 "+TODAY);
 }
 
 load();
+importBaseline();
 renderBase();
 renderCal();
 renderStats();
+// 今天在范围内则自动选中并定位
+if(DAYS.some(x=>x.date===TODAY)){
+  selected=TODAY;renderCal();renderDetail();
+  setTimeout(()=>{const el=document.getElementById("detail");if(el&&el.style.display==="block")el.scrollIntoView({block:"start"});},200);
+}
 
+document.getElementById("jumpToday").addEventListener("click",goToday);
 document.getElementById("themeBtn").addEventListener("click",()=>{
   const dark=document.documentElement.dataset.theme==="dark";
   document.documentElement.dataset.theme=dark?"light":"dark";
@@ -284,21 +385,21 @@ document.getElementById("themeBtn").addEventListener("click",()=>{
 document.getElementById("expBtn").addEventListener("click",()=>{
   const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
   const a=document.createElement("a"); a.href=URL.createObjectURL(blob);
-  a.download="training-checkin-2026-12-17.json"; a.click(); URL.revokeObjectURL(a.href);
+  a.download="checkin-"+M.checkinKey+"-"+TODAY+".json"; a.click(); URL.revokeObjectURL(a.href);
   toast("备份已下载");
 });
 document.getElementById("impBtn").addEventListener("click",()=>document.getElementById("impFile").click());
 document.getElementById("impFile").addEventListener("change",e=>{
   const f=e.target.files[0]; if(!f) return;
   const r=new FileReader();
-  r.onload=()=>{try{const p=JSON.parse(r.result);state={...state,...p};save();renderCal();renderStats();renderDetail();toast("导入成功");}catch(err){toast("文件格式错误");}};
+  r.onload=()=>{try{const p=JSON.parse(r.result);state={...state,...p};save();renderCal();renderStats();renderDetail();renderBase();toast("导入成功");}catch(err){toast("文件格式错误");}};
   r.readAsText(f);
 });
 document.getElementById("printBtn").addEventListener("click",()=>window.print());
 document.getElementById("resetBtn").addEventListener("click",()=>{
   if(!confirm("确定清空所有打卡和填写的数据？此操作不可撤销。"))return;
   state={status:{},values:{},notes:{},updatedAt:""};
-  localStorage.removeItem(KEY);renderCal();renderStats();renderDetail();toast("已清空");
+  localStorage.removeItem(KEY);renderCal();renderStats();renderDetail();renderBase();toast("已清空");
 });
 </script>
 </body>
