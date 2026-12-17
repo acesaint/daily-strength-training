@@ -4,13 +4,20 @@
     "stage": 1,
     "stageName": "第一阶段 · 加速进阶",
     "title": "训练打卡 · 加速进阶版",
-    "subtitle": "囚徒健身前四艺 + 走跑 / 单车 · 数据只存本机浏览器",
+    "subtitle": "囚徒健身前四艺 + 走跑 / 单车 · 可同步到私有仓库",
     "start": "2026-12-17",
     "end": "2027-01-31",
     "baselineDate": "2026-12-16",
     "checkinKey": "convict_checkin_v1",
     "prevStageKey": "",
     "principle": "按基线精校：俯卧撑/垂直引体已达标，用 2 周 3 秒离心过渡后第 3 周升第 2 式；折刀深蹲基线 25 次直接做主项；坐姿屈膝基线 15 次留第 1 式慢慢磨。关节刺痛立即停、退回上一式。"
+  },
+  "github": {
+    "owner": "acesaint",
+    "repo": "daily-strength-training-data",
+    "branch": "main",
+    "path": "data/checkin.json",
+    "tokenKey": "convict_gh_token_v1"
   },
   "baseline": {
     "takenAt": "2026-12-16",
@@ -63,6 +70,13 @@
     ]
   },
   "weeklyTemplate": { "0": "bike", "1": "strength", "2": "walkrun", "3": "strength", "4": "recovery", "5": "strength", "6": "rest" },
+  "templateChanges": [
+    {
+      "from": "2026-12-21",
+      "reason": "消除周二力量→周三走跑→周四力量的下肢恢复窗侵占；力量隔天前移到周一/三/五，周四恢复紧跟周三力量，走跑移到周六由周日休息吸收。",
+      "template": { "0": "strength", "1": "bike", "2": "strength", "3": "recovery", "4": "strength", "5": "walkrun", "6": "rest" }
+    }
+  ],
   "typeLabels": { "strength": "力量", "walkrun": "走跑", "bike": "单车", "recovery": "恢复", "rest": "休息", "retest": "复测" },
   "typeTitles": {
     "strength": "力量日 · 四艺",
